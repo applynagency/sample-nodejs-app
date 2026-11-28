@@ -1,0 +1,19 @@
+# Run all three locally: docker compose up --build, then open http://localhost:3000
+services:
+  db:
+    build: ./db
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/app
+    depends_on: [db]
+  web:
+    build: ./web
+    environment:
+      API_URL: http://api:4000
+    ports: ["3000:3000"]
+    depends_on: [api]
